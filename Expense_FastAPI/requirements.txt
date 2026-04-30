@@ -1,0 +1,13 @@
+sqlmodel
+sqlalchemy
+pymysql
+fastapi[standard]
+pwdlib[argon2]
+pyjwt
+python-multipart
+PyPDF2
+google-genai
+google-adk[all]
+pandas
+numpy
+mysql-connector-python
