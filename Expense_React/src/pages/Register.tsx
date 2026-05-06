@@ -28,24 +28,24 @@ const Register = () => {
     }
 
     return (
-        <div className="min-h-screen bg-linear-to-br from-indigo-50 via-white to-slate-50 flex items-center justify-center px-4">
-            <div className="w-full max-w-md">
+        <div>
+            <div>
 
                 {/* Logo */}
-                <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
-                    <p className="text-slate-500 text-sm mt-1">Start tracking your expenses today</p>
+                <div>
+                    <h1>Create your account</h1>
+                    <p>Start tracking your expenses today</p>
                 </div>
 
                 {/* Card */}
-                <div className="bg-white rounded-2xl shadow-lg border border-slate-100 p-8">
+                <div>
                     {apiError && (
-                        <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+                        <div>
                             {apiError}
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+                    <form onSubmit={handleSubmit(onSubmit)}>
                         <FormInput
                             label="Full Name"
                             error={errors.name}
@@ -76,18 +76,16 @@ const Register = () => {
                         <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-semibold rounded-xl transition-colors shadow-sm shadow-indigo-200 mt-1"
                         >
                             {isSubmitting ? "Creating account..." : "Create Account"}
                         </button>
                     </form>
 
-                    <p className="text-center text-sm text-slate-500 mt-6">
+                    <p>
                         Already a member?{" "}
                         <button
                             type="button"
                             onClick={() => navigate('/login')}
-                            className="text-indigo-600 font-semibold hover:underline"
                         >
                             Sign in
                         </button>
