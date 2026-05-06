@@ -60,6 +60,8 @@ const UploadPDFModal = ({onExtracted}: UploadPDFModalProps) => {
             Upload
           </Button>
         </div>
+        <div className="flex justify-end gap-2">
+        </div>
         </div>
 
     </div>

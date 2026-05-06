@@ -21,10 +21,14 @@ def add_expense(new_expense: Expense, db: Session, user_id: int):
     db.refresh(added_expense)
     return added_expense
 
-def add_expense_dataframe(expense_json, user_id: int):
-    expense_df = pd.read_json(expense_json)
+def add_expense_dataframe(new_expenses: List[Expense], db: Session, user_id: int):
+    expense_df = pd.DataFrame([model.model_dump() for model in new_expenses])
     expense_df['user_id'] = user_id
-    expense_df.to_sql(name='expense', con=engine, if_exists='append', index=False)
+    try:
+        expense_df.to_sql('expense', con=engine, if_exists='append', index=False)
+        return {"message": "Data successfully added to Database"}
+    except:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail = "unable to add expenses")
 
 
 def get_expense(db: Session, user_id: int):

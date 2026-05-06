@@ -13,15 +13,12 @@ const ExpenseCard = ({ expense, onEdit, onDelete }: ExpenseCardProps) => {
 
   return (
     <tr className="hover:bg-slate-50 transition-colors duration-100">
+      <td className="px-5 py-3.5 text-sm text-slate-500 ">
+        {expense.Transaction_Date}
+      </td>
       <td className="px-5 py-3.5 text-sm font-medium text-slate-900">
         {expense.Transaction_Name}
       </td>
-      <td className="px-5 py-3.5 text-sm text-slate-500">
-        {expense.Transaction_Date}
-      </td>
-      <td className="px-5 py-3.5 text-sm text-slate-500">
-        {expense.Transaction_Amount}
-        </td>
       <td className="px-5 py-3.5">
         {expense.Transaction_Type}
       </td>
@@ -30,6 +27,9 @@ const ExpenseCard = ({ expense, onEdit, onDelete }: ExpenseCardProps) => {
           {expense.Transaction_Category}
         </span>
       </td>
+      <td className="px-5 py-3.5 text-sm text-slate-500">
+        {expense.Transaction_Amount}
+        </td>
       <td className="px-5 py-3.5">
         <div className="flex gap-2">
           <Button variant="outline" onClick={() => onEdit(expense)}>Edit</Button>

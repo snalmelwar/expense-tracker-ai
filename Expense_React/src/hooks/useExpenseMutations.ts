@@ -2,19 +2,6 @@ import {useMutation, useQueryClient } from "@tanstack/react-query"
 import {ExpenseFormData} from "../schema/expense"
 import api from "../api/axios"
 
-export const useAddExpense = () => {
-    const queryClient = useQueryClient()
-    return useMutation({
-        mutationFn: (data: ExpenseFormData) => api.post("/expense/addExpense", data).then(res => res.data),
-        onSuccess:()=>{
-            queryClient.invalidateQueries({ queryKey: ['expenses'] })
-        },
-        onError:(error) => {
-            console.error("Failed to add expense:", error)
-        }
-    })
-}
-
 export const useUpdateExpense = () => {
     const queryClient = useQueryClient()
     return useMutation({
@@ -56,5 +43,31 @@ export const useUploadPDF = () =>{
             console.log("Failed to upload expense:", error)
         }
 
+    })
+
+}
+export const useAddExpense = () => {
+    const queryClient = useQueryClient()
+    return useMutation({
+        mutationFn: (data: ExpenseFormData) => api.post("/expense/addExpense", data).then(res => res.data),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({ queryKey: ['expenses'] })
+        },
+        onError:(error) => {
+            console.error("Failed to add expense:", error)
+        }
+    })
+}
+
+export const useAddUploadedData = () =>{
+    const queryClient = useQueryClient()
+    return useMutation({
+        mutationFn: (data: ExpenseFormData[]) => api.post("/expense/addUploadedExpenses", data).then(res => res.data),
+        onSuccess:()=>{
+            queryClient.invalidateQueries({ queryKey: ['expenses'] })
+        },
+        onError:(error) => {
+            console.error("Failed to add expense:", error)
+        }
     })
 }

@@ -27,6 +27,10 @@ def addExpense(new_expense: Expense, db:db_dependency, current_user: User = Depe
 def uploadExpense(file: UploadFile, current_user: User = Depends(get_current_user)):
     pdf_text = pdf_reader.pdf_text_extraction(file.file)
     return api_call.llm_expense_extractor(pdf_text)
+
+@router.post('/addUploadedExpenses', status_code=status.HTTP_200_OK)
+def addUploadedExpenses(new_expense: List[Expense], db:db_dependency, current_user: User = Depends(get_current_user)):
+    return expense.add_expense_dataframe(new_expense, db, current_user.id)
     
 @router.get('/getExpensebyQuery')
 async def getExpensebyQuery(query: str, current_user: User = Depends(get_current_user)):

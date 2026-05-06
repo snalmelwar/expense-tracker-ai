@@ -46,8 +46,7 @@ const Navbar = () => {
                     <button
                         type="button"
                         onClick={logout}
-                        className="px-3 py-1.5 text-sm font-medium text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors duration-150"
-                    >
+                        className="px-3 py-1.5 text-sm font-medium text-slate-600 border border-slate-300 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors duration-150">
                         Logout
                     </button>
                 </div>
